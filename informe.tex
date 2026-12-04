@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+\input{datos}
+\setlength{\textwidth}{16.6cm}
+\setlength{\textheight}{24.2cm}
+\setlength{\oddsidemargin}{-0.34cm}
+\setlength{\topmargin}{-1.65cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcounter{suma}
+\newcommand{\ficha}[5]{%
+  \setcounter{suma}{0}%
+  {\small Universidad Técnica Estatal de Quevedo \hfill ISR-701 / GA-EXP-02}\par
+  {\large Coevaluación de exposiciones}\par
+  \textbf{Evaluador:} \evaluador{} \hfill \textbf{Equipo evaluador:} \equipoevaluador\par
+  \vspace{4pt}\hrule\vspace{9pt}
+  {\Large\bfseries Equipo #1 (#2)}\par
+  {\large #3}\par
+  #4 \quad | \quad #5\par
+  {\small Tiempo asignado sin registrar.}\par}
+\newcommand{\criterio}[5]{\addtocounter{suma}{\numexpr#3*#4\relax}#1. #2 & #3 & #4 & #5\\[5pt]}
+\newcommand{\nota}{\par\textbf{Nota sugerida:} \(\displaystyle
+\frac{\arabic{suma}}{40}=\fpeval{round(\arabic{suma}/40,1)}\) sobre 10.\par}
+\begin{document}
+\input{secciones/equipo1}\clearpage
+\input{secciones/equipo3}\clearpage
+\input{secciones/equipo4}\clearpage
+\input{secciones/equipo5}
+\end{document}
